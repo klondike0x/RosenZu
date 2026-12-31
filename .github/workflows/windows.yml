@@ -65,8 +65,17 @@ jobs:
             if (!(Test-Path -LiteralPath (Join-Path $dir $file) -PathType Leaf)) { throw "Missing $file" }
           }
           if (Test-Path -LiteralPath (Join-Path $dir 'rosenzu-mcp.exe')) { throw 'Unexpected standalone MCP binary' }
-          $installed = Get-FileHash -LiteralPath (Join-Path $dir 'rosenzu.exe')
-          if ($installed.Hash -ne (Get-FileHash src-tauri/target/release/rosenzu.exe).Hash) { throw 'Installed binary mismatch' }
+          # Tauri patches the build output for NSIS after creating the MSI.
+          # Compare the installed executable with the MSI's own payload.
+          $image = Join-Path $env:RUNNER_TEMP 'rosenzu-msi-image'
+          $extract = Start-Process msiexec.exe -ArgumentList "/a `"$msi`" /qn /norestart TARGETDIR=`"$image`"" -WindowStyle Hidden -PassThru -Wait
+          if ($extract.ExitCode -ne 0) { throw "MSI extraction failed ($($extract.ExitCode))" }
+          $payload = @(Get-ChildItem -LiteralPath $image -Recurse -File -Filter rosenzu.exe)
+          if ($payload.Count -ne 1) { throw 'Expected a single RosenZu executable in MSI' }
+          $env:ROSENZU_TEST_MCP = Join-Path $dir 'rosenzu.exe'
+          $installed = Get-FileHash -LiteralPath $env:ROSENZU_TEST_MCP
+          if ($installed.Hash -ne (Get-FileHash -LiteralPath $payload[0].FullName).Hash) { throw 'Installed binary mismatch' }
+          cargo test --locked --manifest-path src-tauri/Cargo.toml --release --lib -- --ignored bridge::tests::stdio_session
       - uses: actions/upload-artifact@v4
         id: tested
         with:

@@ -82,7 +82,6 @@ if (!$draft) {
     $request = Join-Path $work 'draft.json'
     @{
         tag_name = $tag
-        target_commitish = $sha
         draft = $true
         name = "RosenZu $version · Windows x64"
         body = "$releaseNotes`n`n[GitHub Actions #$run](https://github.com/$repo/actions/runs/$run) · [Source $sha](https://github.com/$repo/commit/$sha)"
