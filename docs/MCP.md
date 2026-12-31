@@ -2,7 +2,7 @@
 
 ## English
 
-1. Keep both executables in the same folder. Open **Settings → AI agents** and copy the registration command shown for this installation.
+1. The MCP server is built into `rosenzu.exe`. Use stdio with `--mcp` as a separate argument. If your client still points to `rosenzu-mcp.exe`, update the registration after upgrading. Open **Settings → AI agents** and copy the registration command shown for this installation.
 2. Run the command in PowerShell once, then restart the client. Registration does not grant access.
 3. Select a roadmap and enable reading in **AI agents**. Allow proposals only if you want a plan. Close Settings and use the MCP indicator in the top bar to return. In 0.1.1 keep Settings open. In 0.1.0 stay on the AI agents page.
 4. Ask Codex to call `read_map`, keep existing stages and propose a plan with `propose_plan`. Review the changes, then apply or cancel.
@@ -10,7 +10,7 @@
 
 ## Русский
 
-1. Оставьте оба EXE в одной папке. Откройте **Настройки → ИИ-агенты** и скопируйте команду регистрации для установленной версии.
+1. Сервер MCP встроен в `rosenzu.exe`. Для stdio передайте `--mcp` отдельным аргументом. Если клиент указывает на `rosenzu-mcp.exe`, после обновления замените старую регистрацию. Откройте **Настройки → ИИ-агенты** и скопируйте команду регистрации для установленной версии.
 2. Выполните команду в PowerShell один раз и перезапустите клиент. Доступ к данным открывается отдельно.
 3. Выберите карту и разрешите чтение в разделе **ИИ-агенты**. При необходимости разрешите предложения. Закройте настройки. Вернуться к сеансу можно через индикатор MCP на верхней панели. В 0.1.1 оставьте настройки открытыми, а в 0.1.0 оставайтесь в разделе «ИИ-агенты».
 4. Попросите Codex вызвать `read_map`, сохранить существующие этапы и предложить план через `propose_plan`. Проверьте предложение и примените или отклоните его.

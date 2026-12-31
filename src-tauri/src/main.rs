@@ -1,7 +1,13 @@
 // Prevents an extra console window on Windows in release builds.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-fn main() {
+mod mcp;
+
+fn main() -> std::io::Result<()> {
+    // A stdio client owns this process. Never initialize WebView2 or the GUI instance lock.
+    if std::env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--mcp")) {
+        return mcp::serve();
+    }
     #[cfg(target_os = "windows")]
     if tauri::webview_version().is_err() {
         rfd::MessageDialog::new()
@@ -14,7 +20,8 @@ fn main() {
                 "Для установки без сети подойдёт Evergreen Standalone Installer."
             ))
             .show();
-        return;
+        return Ok(());
     }
-    rosenzu_lib::run()
+    rosenzu_lib::run();
+    Ok(())
 }

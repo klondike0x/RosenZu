@@ -8,6 +8,6 @@ RosenZu stores SQLite files locally. They are unencrypted. The local history dat
 
 ## Agent access
 
-Sharing a snapshot is optional. The helper connects over loopback while access is enabled. Programs running under the same Windows account may be able to read the session descriptor. Only enable access on a trusted device. A connected AI client can transmit shared content to its own provider. Closing access prevents new requests and cannot recall data already read.
+Sharing a snapshot is optional. The built-in MCP server (`rosenzu.exe --mcp`) connects over loopback while access is enabled. Programs running under the same Windows account may be able to read the session descriptor. Only enable access on a trusted device. A connected AI client can transmit shared content to its own provider. Closing access prevents new requests and cannot recall data already read.
 
 Review proposals before applying them. Use a separate backup for important projects. [MCP instructions](MCP.md)

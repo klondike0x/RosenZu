@@ -2,7 +2,6 @@ param([string]$Release = 'src-tauri/target/release', [string]$Destination = 'Ros
 $ErrorActionPreference = 'Stop'
 $files = @(
     (Join-Path $Release 'rosenzu.exe'),
-    (Join-Path $Release 'rosenzu-mcp.exe'),
     'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md'
 )
 Compress-Archive -LiteralPath $files -DestinationPath $Destination

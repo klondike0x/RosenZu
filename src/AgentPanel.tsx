@@ -33,7 +33,7 @@ export function AgentPanel({
     toggle,
     permission,
   } = session;
-  const command = "codex mcp add rosenzu -- '" + path.replaceAll("'", "''") + "'";
+  const command = "codex mcp add rosenzu -- '" + path.replaceAll("'", "''") + "' --mcp";
   const oldTasks = new Set(road.stages.flatMap((s) => s.tasks.map((t) => t.id)));
   return (
     <div className="agents">
@@ -149,7 +149,7 @@ export function AgentPanel({
               <summary>{tr('Подключение по MCP')}</summary>
               <p>
                 {tr(
-                  'Выполните один раз в PowerShell и перезапустите Codex. Для других клиентов выберите stdio и укажите путь к программе без аргументов.',
+                  'Выполните один раз в PowerShell и перезапустите Codex. Для других клиентов выберите stdio и укажите путь к rosenzu.exe с аргументом --mcp.',
                 )}
               </p>
               <code>{command}</code>

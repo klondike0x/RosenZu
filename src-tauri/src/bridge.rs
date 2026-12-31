@@ -29,16 +29,7 @@ pub struct Access(Shared);
 
 #[tauri::command]
 pub fn mcp_path() -> Result<String, String> {
-    let path = std::env::current_exe()
-        .map_err(|e| e.to_string())?
-        .with_file_name(if cfg!(windows) {
-            "rosenzu-mcp.exe"
-        } else {
-            "rosenzu-mcp"
-        });
-    if !path.is_file() {
-        return Err("Рядом с программой не найден rosenzu-mcp.exe".into());
-    }
+    let path = std::env::current_exe().map_err(|e| e.to_string())?;
     Ok(path.display().to_string())
 }
 
@@ -200,10 +191,11 @@ mod tests {
     use super::*;
     use std::process::{Command, Stdio};
     #[test]
-    #[ignore = "requires a built rosenzu-mcp supplied in ROSENZU_TEST_MCP"]
+    #[ignore = "requires the desktop executable in ROSENZU_TEST_MCP"]
     fn stdio_session() {
         let tmp = std::env::temp_dir().join(format!("rosenzu-test-{}", std::process::id()));
         let mut client = Command::new(std::env::var_os("ROSENZU_TEST_MCP").unwrap())
+            .arg("--mcp")
             .env("LOCALAPPDATA", &tmp)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())

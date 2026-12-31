@@ -308,7 +308,7 @@ it('keeps the same MCP session on the canvas until explicitly disconnected', asy
   vi.stubGlobal('isTauri', true);
 
   const call = vi.fn<(name: string, args: unknown) => Promise<unknown>>(async (name) => {
-    if (name === 'mcp_path') return 'rosenzu-mcp.exe';
+    if (name === 'mcp_path') return 'rosenzu.exe';
     if (name === 'mcp_open') return 49746;
     return null;
   });

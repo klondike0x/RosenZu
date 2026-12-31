@@ -78,7 +78,7 @@ fn handle(req: Value) -> Option<Value> {
     };
     Some(json!({"jsonrpc":"2.0","id":id,"result":result}))
 }
-fn main() -> io::Result<()> {
+pub fn serve() -> io::Result<()> {
     let mut out = io::stdout().lock();
     let mut input = io::stdin().lock();
     loop {

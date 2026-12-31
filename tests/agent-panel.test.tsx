@@ -13,7 +13,7 @@ it('only applies a proposal after preview and closes the session first', async (
     write = false;
   vi.mocked(invoke).mockImplementation(async (name, payload) => {
     const args = payload as { snapshot: { revision: string }; enabled: boolean };
-    if (name === 'mcp_path') return 'rosenzu-mcp.exe';
+    if (name === 'mcp_path') return "C:/User's Apps/RosenZu/rosenzu.exe";
     if (name === 'mcp_open') {
       rev = args.snapshot.revision;
       return 7979;
@@ -38,6 +38,9 @@ it('only applies a proposal after preview and closes the session first', async (
   );
   const read = screen.getByLabelText('Разрешить ИИ читать эту карту');
   await waitFor(() => expect(read).toBeEnabled());
+  expect(
+    screen.getByText("codex mcp add rosenzu -- 'C:/User''s Apps/RosenZu/rosenzu.exe' --mcp"),
+  ).toBeInTheDocument();
   fireEvent.click(read);
   const control = screen.getByLabelText('Принимать планы на проверку');
   await waitFor(() => expect(control).toBeEnabled());

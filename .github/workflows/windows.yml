@@ -48,7 +48,7 @@ jobs:
       - name: Test MCP and package portable files
         shell: pwsh
         run: |
-          $env:ROSENZU_TEST_MCP = (Resolve-Path src-tauri/target/release/rosenzu-mcp.exe).Path
+          $env:ROSENZU_TEST_MCP = (Resolve-Path src-tauri/target/release/rosenzu.exe).Path
           cargo test --locked --manifest-path src-tauri/Cargo.toml --release --lib -- --ignored
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/portable.ps1
@@ -61,11 +61,12 @@ jobs:
           $process = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart /L*v `"$log`"" -WindowStyle Hidden -PassThru -Wait
           if ($process.ExitCode -notin 0,3010) { throw "Install failed ($($process.ExitCode))" }
           $dir = Join-Path $env:ProgramFiles 'RosenZu'
-          foreach ($file in 'rosenzu.exe', 'rosenzu-mcp.exe', 'LICENSE', 'THIRD_PARTY_NOTICES.md') {
+          foreach ($file in 'rosenzu.exe', 'LICENSE', 'THIRD_PARTY_NOTICES.md') {
             if (!(Test-Path -LiteralPath (Join-Path $dir $file) -PathType Leaf)) { throw "Missing $file" }
           }
-          $installed = Get-FileHash -LiteralPath (Join-Path $dir 'rosenzu-mcp.exe')
-          if ($installed.Hash -ne (Get-FileHash src-tauri/target/release/rosenzu-mcp.exe).Hash) { throw 'MCP binary mismatch' }
+          if (Test-Path -LiteralPath (Join-Path $dir 'rosenzu-mcp.exe')) { throw 'Unexpected standalone MCP binary' }
+          $installed = Get-FileHash -LiteralPath (Join-Path $dir 'rosenzu.exe')
+          if ($installed.Hash -ne (Get-FileHash src-tauri/target/release/rosenzu.exe).Hash) { throw 'Installed binary mismatch' }
       - uses: actions/upload-artifact@v4
         id: tested
         with:

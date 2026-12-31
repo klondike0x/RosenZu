@@ -35,7 +35,7 @@ Choose Example or Templates to explore a game, an app, a learning plan or a prod
 | Present, navigate, leave | F5, ← / →, Esc |
 | Full screen              | F11            |
 
-1. Extract the archive to a permanent folder. Keep `rosenzu.exe` and `rosenzu-mcp.exe` together and run `rosenzu.exe`.
+1. Extract the archive to a permanent folder. Run `rosenzu.exe` to open the editor. MCP clients use the same executable with `--mcp`.
 2. English is the default. Change it in **Settings → Interface language**. The app remembers your choice.
 3. Click **Add stage**. Add tasks, a deadline and a priority. Use **File → Save as** to choose a `.sqlite` library file.
 4. Share the library file to transfer every roadmap. JSON and PNG export only the active roadmap.
