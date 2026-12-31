@@ -32,6 +32,7 @@ Thumbs.db
 ref/
 examples/*
 !examples/sky-post.png
+!examples/rosenzu-demo.gif
 *.sqlite
 *.sqlite-*
 *.rosenzu

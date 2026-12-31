@@ -9,7 +9,7 @@ Compress-Archive -LiteralPath $files -DestinationPath $Destination
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [IO.Compression.ZipFile]::Open((Resolve-Path -LiteralPath $Destination).Path, 'Update')
 try {
-    $assets = @('src-tauri/icons/128x128@2x.png', 'examples/sky-post.png')
+    $assets = @('src-tauri/icons/128x128@2x.png', 'examples/sky-post.png', 'examples/rosenzu-demo.gif')
     $assets += Get-ChildItem -LiteralPath 'docs' -File |
         Where-Object { $_.Extension -in '.md', '.txt' } |
         ForEach-Object { 'docs/' + $_.Name }

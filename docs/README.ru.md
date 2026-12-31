@@ -12,7 +12,7 @@
 
 Программа для локальных дорожных карт под Windows. Разбейте проект на этапы, разложите задачи по веткам и отмечайте выполненную работу. Регистрация не требуется.
 
-![Демо — Небесная почта](../examples/sky-post.png)
+[![Демо RosenZu — выбор этапа, выполнение подзадач и меню экспорта](../examples/rosenzu-demo.gif)](../examples/sky-post.png)
 
 **Windows x64** · **EN / RU** · [Выпуски на GitHub](https://github.com/klondike0x/RosenZu/releases) · [История версий](CHANGELOG.md)
 

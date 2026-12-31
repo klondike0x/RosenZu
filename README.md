@@ -12,7 +12,7 @@
 
 A local roadmap editor for Windows. Organize a project into stages, branch tasks into parallel work and track completion. No account is required.
 
-![Sky Post demo](examples/sky-post.png)
+[![RosenZu demo — open a stage, complete subtasks and explore export options](examples/rosenzu-demo.gif)](examples/sky-post.png)
 
 **Windows x64** · **EN / RU** · [GitHub Releases](https://github.com/klondike0x/RosenZu/releases) · [Changelog](docs/CHANGELOG.md)
 
