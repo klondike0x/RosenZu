@@ -2,6 +2,10 @@
 
 [Release archive / Описания выпусков](https://github.com/klondike0x/RosenZu/tree/main/.github/changelog) · [0.1.0](https://github.com/klondike0x/RosenZu/blob/main/.github/changelog/0.1.0.md)
 
+## [0.1.1](https://github.com/klondike0x/RosenZu/blob/main/.github/changelog/0.1.1.md) · MCP session fix
+
+Returning from AI agents to Settings keeps the MCP connection open with the same port and permissions. Closing Settings still ends the session.
+
 ## 0.1.0 · First public release
 
 Build a roadmap from a blank canvas or a template. Group tasks into stages, add subtasks, track deadlines and progress, and show your plan in presentation mode.

@@ -60,7 +60,7 @@ fn handle(req: Value) -> Option<Value> {
                 Some(v @ ("2025-11-25" | "2025-06-18" | "2025-03-26" | "2024-11-05")) => v,
                 _ => "2025-06-18",
             };
-            json!({"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"rosenzu","version":"0.1.0"}})
+            json!({"protocolVersion":version,"capabilities":{"tools":{}},"serverInfo":{"name":"rosenzu","version":env!("CARGO_PKG_VERSION")}})
         }
         Some("ping") => json!({}),
         Some("tools/list") => tools(),

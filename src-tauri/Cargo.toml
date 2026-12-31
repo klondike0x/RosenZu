@@ -1,7 +1,7 @@
 [package]
 name = "rosenzu"
 default-run = "rosenzu"
-version = "0.1.0"
+version = "0.1.1"
 description = "RosenZu — open-source desktop roadmap editor"
 authors = ["klondike0x"]
 license = "GPL-3.0-or-later"
