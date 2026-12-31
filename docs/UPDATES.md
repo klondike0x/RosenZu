@@ -4,14 +4,14 @@
 
 1. Создайте публичный репозиторий. В поле `repository` файла `src/project-links.json` укажите адрес вида `https://github.com/OWNER/REPO`. Кнопка звезды использует тот же адрес.
 2. Один раз выполните `npm run tauri signer generate -- -w "$HOME/rosenzu.key"` в PowerShell. Задайте пароль, сохраните ключ и пароль в защищённом месте и сделайте резервную копию. Закрытый ключ должен оставаться вне проекта. Не добавляйте его в архивы, Git и сообщения. Потеря ключа потребует ручной переустановки для смены доверенного ключа.
-3. В GitHub Actions откройте **Settings → Secrets and variables → Actions → Variables** и создайте переменную `TAURI_SIGNING_PUBLIC_KEY` с содержимым **rosenzu.key.pub**. При сборке тега workflow подставит её в `plugins.updater.pubkey` файла `src-tauri/tauri.conf.json`. Для локальной сборки укажите там тот же открытый ключ вручную. Оставьте `requireSignedVersion` включённым.
-4. В GitHub Actions добавьте секреты `TAURI_SIGNING_PRIVATE_KEY` с содержимым закрытого ключа и `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` с паролем. Ограничьте право создавать теги выпусков доверенными разработчиками.
+3. В **Settings → Environments → release** включите ручное подтверждение и разрешите развёртывания для тегов `v*` с типом **Tag**. Ограничьте право создавать теги выпусков доверенными разработчиками.
+4. В этом окружении создайте три **Environment secrets**. В `TAURI_SIGNING_PUBLIC_KEY` поместите содержимое файла **rosenzu.key.pub**, в `TAURI_SIGNING_PRIVATE_KEY` — закрытый ключ, в `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` — пароль. Открытый ключ встраивается в приложение. Для локальной сборки укажите его в `plugins.updater.pubkey` файла `src-tauri/tauri.conf.json`. Оставьте `requireSignedVersion` включённым.
 5. Соберите первую версию с этими параметрами. Предыдущие сборки с пустым адресом или ключом устанавливают её вручную. Изменение файлов в репозитории само по себе уже собранные приложения не обновляет.
 
 ## Публикация
 
 1. Синхронизируйте стабильную версию X.Y.Z в package.json, package-lock.json, src-tauri/tauri.conf.json, Cargo.toml и Cargo.lock. Увеличивайте её для каждого выпуска.
-2. Отправьте тег `vX.Y.Z`. Workflow Windows packages собирает MSI и NSIS, подписывает оба файла и формирует `latest.json`. Для обычной сборки без тега ключ не нужен.
+2. Отправьте тег `vX.Y.Z`. В **Actions → Windows packages → Review deployments** сверьте тег и коммит, выберите `release` и подтвердите сборку. Она создаёт MSI и NSIS, подписывает оба файла и формирует `latest.json`. Для обычной сборки без тега ключ не нужен.
 3. Из артефакта RosenZu-Windows-x64 загрузите в GitHub Release этого тега оба установщика, их файлы .sig, latest.json и RosenZu-portable.zip. Сохраните имена файлов. При желании заполните поле notes в latest.json кратким описанием в виде обычного текста. Опубликуйте стабильный выпуск как Latest. Workflow сам ничего не публикует.
 4. Проверьте доступность `https://github.com/OWNER/REPO/releases/latest/download/latest.json`. На тестовой установке предыдущей версии откройте «Настройки → Обновления», проверьте номер версии, отмену, затем установку и восстановление тестовой карты. Повторите для MSI и NSIS. Проверьте, что повторная проверка не предлагает ту же версию.
 

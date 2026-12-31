@@ -8,8 +8,9 @@ permissions:
   contents: read
 jobs:
   package:
+    if: github.ref_type != 'tag'
     runs-on: windows-latest
-    steps:
+    steps: &windows_steps
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -24,14 +25,12 @@ jobs:
         if: github.ref_type == 'tag'
         shell: pwsh
         env:
-          TAURI_SIGNING_PUBLIC_KEY: ${{ vars.TAURI_SIGNING_PUBLIC_KEY }}
+          TAURI_SIGNING_PUBLIC_KEY: ${{ secrets.TAURI_SIGNING_PUBLIC_KEY }}
         run: |
           $path = 'src-tauri/tauri.conf.json'
           $config = Get-Content -Raw $path | ConvertFrom-Json
-          if ($env:TAURI_SIGNING_PUBLIC_KEY) {
-            $config.plugins.updater.pubkey = $env:TAURI_SIGNING_PUBLIC_KEY.Trim()
-          }
-          if (!$config.plugins.updater.pubkey) { throw 'Missing updater public key' }
+          if (!$env:TAURI_SIGNING_PUBLIC_KEY) { throw 'Missing updater public key' }
+          $config.plugins.updater.pubkey = $env:TAURI_SIGNING_PUBLIC_KEY.Trim()
           $config | ConvertTo-Json -Depth 50 | Set-Content -Encoding utf8NoBOM $path
       - name: Build signed update packages for a version tag
         if: github.ref_type == 'tag'
@@ -77,3 +76,8 @@ jobs:
             src-tauri/target/release/bundle/nsis/*.sig
             src-tauri/target/release/bundle/msi/*.sig
             latest.json
+  release:
+    if: github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    environment: release
+    steps: *windows_steps
