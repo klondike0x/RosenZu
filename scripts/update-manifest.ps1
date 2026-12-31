@@ -1,11 +1,13 @@
 param(
     [string]$Release = 'src-tauri/target/release',
     [string]$Destination = 'latest.json',
-    [string]$Notes = ''
+    [string]$Notes = '',
+    [switch]$TrustedKey
 )
 $ErrorActionPreference = 'Stop'
 $repository = (Get-Content -Raw src/project-links.json | ConvertFrom-Json).repository.TrimEnd('/')
 $config = Get-Content -Raw src-tauri/tauri.conf.json | ConvertFrom-Json
+if ($TrustedKey) { $config.plugins.updater.pubkey = (Get-Content -Raw scripts/verify/updater.pub).Trim() }
 $version = $config.version
 if ($repository -cnotmatch '^https://github\.com/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+$' -or
     !$config.plugins.updater.pubkey.Trim() -or !$config.plugins.updater.requireSignedVersion) {

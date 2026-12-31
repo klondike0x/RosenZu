@@ -44,7 +44,9 @@ if ((Read-ReleaseApi "commits/refs/tags/$tag").sha -ne $sha) { throw 'Tag moved'
 $version = $tag.Substring(1)
 $artifacts = @((Read-ReleaseApi "actions/runs/$run/artifacts").artifacts |
     Where-Object { $_.name -eq 'RosenZu-Windows-x64' -and !$_.expired })
-if ($artifacts.Count -ne 1) { throw 'Expected one Windows artifact' }
+if ($artifacts.Count -ne 1 -or [string]$artifacts[0].id -cne $env:SIGNED_ARTIFACT_ID) {
+    throw 'Expected the verified artifact from the successful signing job'
+}
 $artifact = $artifacts[0]
 $work = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) (New-Guid).ToString())
 $zip = Join-Path $work 'build.zip'
