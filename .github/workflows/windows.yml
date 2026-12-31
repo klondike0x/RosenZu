@@ -1,11 +1,6 @@
 name: Windows packages
 on:
   workflow_dispatch:
-    inputs:
-      publish_run:
-        description: 'Optional approved Windows tag build ID to publish from main'
-        type: string
-        required: false
   push:
     tags: ['v*']
     branches: [main]
@@ -13,10 +8,13 @@ permissions:
   contents: read
 jobs:
   package:
-    if: github.ref_type != 'tag' && !inputs.publish_run
+    if: github.ref_type != 'tag'
     runs-on: windows-latest
     steps: &windows_steps
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -82,16 +80,13 @@ jobs:
             src-tauri/target/release/bundle/msi/*.sig
             latest.json
   release:
-    if: github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: windows-latest
     environment: release
     steps: *windows_steps
   publish:
     needs: release
-    if: >-
-      always() && !cancelled() &&
-      ((github.event_name == 'push' && needs.release.result == 'success') ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_run != ''))
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && needs.release.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -100,10 +95,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Verify the signed build and publish its release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          BUILD_ID: ${{ inputs.publish_run || github.run_id }}
         run: ./scripts/publish.ps1

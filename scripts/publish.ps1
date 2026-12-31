@@ -2,7 +2,7 @@ param([switch]$VerifyOnly)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $repo = $env:GITHUB_REPOSITORY
-$run = $env:BUILD_ID
+$run = $env:GITHUB_RUN_ID
 if (!$VerifyOnly -and $env:GITHUB_ACTIONS -ne 'true') { throw 'Publish from GitHub Actions only' }
 if ($repo -notmatch '^[\w.-]+/[\w.-]+$' -or $run -notmatch '^\d+$') { throw 'Invalid build reference' }
 
@@ -12,20 +12,35 @@ function Read-ReleaseApi([string]$Path) {
 function Get-ReleaseDraft {
     $items = @(Read-ReleaseApi 'releases?per_page=100' | Where-Object tag_name -CEQ $tag)
     if ($items.Count -gt 1 -or ($items.Count -and !$items[0].draft)) { throw 'Release already exists' }
-    if ($items.Count) { return $items[0] }
+    if ($items.Count) {
+        Assert-ActionsDraft $items[0]
+        return $items[0]
+    }
+}
+
+function Assert-ActionsDraft($Draft) {
+    if (!$Draft.draft -or $Draft.tag_name -cne $tag -or
+        $Draft.author.login -cne 'github-actions[bot]' -or $Draft.author.type -ne 'Bot') {
+        throw 'Only drafts created by github-actions[bot] for the current tag can be published'
+    }
+    foreach ($asset in $Draft.assets) {
+        if ($asset.uploader.login -cne 'github-actions[bot]' -or $asset.uploader.type -ne 'Bot' -or
+            $asset.name -cnotin $files) { throw 'Unexpected release asset or uploader' }
+    }
 }
 
 $build = Read-ReleaseApi "actions/runs/$run"
 $tag = $build.head_branch
 if ($build.event -ne 'push' -or $build.path -ne '.github/workflows/windows.yml' -or
     $build.head_repository.full_name -ne $repo -or $tag -cnotmatch '^v\d+\.\d+\.\d+$' -or
-    ($run -ne $env:GITHUB_RUN_ID -and $build.conclusion -ne 'success')) { throw 'Invalid source run' }
-$jobs = (Read-ReleaseApi "actions/runs/$run/jobs").jobs
-if (!($jobs | Where-Object { $_.name -eq 'release' -and $_.conclusion -eq 'success' })) {
+    $env:GITHUB_EVENT_NAME -ne 'push' -or $env:GITHUB_REF -cne "refs/tags/$tag" -or
+    $build.head_sha -cne $env:GITHUB_SHA -or (git rev-parse HEAD) -cne $env:GITHUB_SHA) { throw 'Invalid source run' }
+$jobs = (Read-ReleaseApi "actions/runs/$run/jobs?filter=all&per_page=100").jobs
+if (!($jobs | Where-Object { $_.name -eq 'release' -and $_.conclusion -eq 'success' -and $_.head_sha -eq $build.head_sha })) {
     throw 'Missing successful protected release job'
 }
 $sha = $build.head_sha
-if ((Read-ReleaseApi "commits/$tag").sha -ne $sha) { throw 'Tag moved' }
+if ((Read-ReleaseApi "commits/refs/tags/$tag").sha -ne $sha) { throw 'Tag moved' }
 $version = $tag.Substring(1)
 $artifacts = @((Read-ReleaseApi "actions/runs/$run/artifacts").artifacts |
     Where-Object { $_.name -eq 'RosenZu-Windows-x64' -and !$_.expired })
@@ -63,7 +78,8 @@ $draft = Get-ReleaseDraft
 if (!$draft) {
     if ($VerifyOnly) { throw 'Draft required for local verification' }
     $notes = Join-Path $work 'notes.md'
-    gh api "repos/$repo/contents/docs/RELEASE.md?ref=$sha" -H 'Accept: application/vnd.github.raw+json' > $notes
+    Copy-Item -LiteralPath 'docs/RELEASE.md' -Destination $notes
+    Add-Content -LiteralPath $notes -Value "`n`n[GitHub Actions #$run](https://github.com/$repo/actions/runs/$run) · [Source $sha](https://github.com/$repo/commit/$sha)"
     gh release create $tag --repo $repo --verify-tag --draft --title "RosenZu $version · Windows x64" --notes-file $notes
     $draft = Get-ReleaseDraft
 }
@@ -74,6 +90,7 @@ foreach ($name in $files) {
     }
 }
 $release = Read-ReleaseApi "releases/$($draft.id)"
+Assert-ActionsDraft $release
 if (!$release.draft -or $release.tag_name -cne $tag -or $release.assets.Count -ne $files.Count) { throw 'Unexpected draft' }
 foreach ($name in $files) {
     $asset = $release.assets | Where-Object name -CEQ $name
@@ -83,5 +100,5 @@ foreach ($name in $files) {
 }
 Write-Host "Verified $tag at $sha with $($files.Count) assets from build $run"
 if ($VerifyOnly) { return }
-if ((Read-ReleaseApi "commits/$tag").sha -ne $sha) { throw 'Tag moved before publication' }
+if ((Read-ReleaseApi "commits/refs/tags/$tag").sha -ne $sha) { throw 'Tag moved before publication' }
 gh api --method PATCH "repos/$repo/releases/$($release.id)" -F draft=false -f make_latest=true --jq '.html_url'
