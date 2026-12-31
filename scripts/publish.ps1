@@ -42,6 +42,7 @@ if (!($jobs | Where-Object { $_.name -eq 'release' -and $_.conclusion -eq 'succe
 $sha = $build.head_sha
 if ((Read-ReleaseApi "commits/refs/tags/$tag").sha -ne $sha) { throw 'Tag moved' }
 $version = $tag.Substring(1)
+$releaseNotes = & "$PSScriptRoot/release-notes.ps1" -Tag $tag
 $artifacts = @((Read-ReleaseApi "actions/runs/$run/artifacts").artifacts |
     Where-Object { $_.name -eq 'RosenZu-Windows-x64' -and !$_.expired })
 if ($artifacts.Count -ne 1 -or [string]$artifacts[0].id -cne $env:SIGNED_ARTIFACT_ID) {
@@ -80,7 +81,7 @@ $draft = Get-ReleaseDraft
 if (!$draft) {
     if ($VerifyOnly) { throw 'Draft required for local verification' }
     $notes = Join-Path $work 'notes.md'
-    Copy-Item -LiteralPath 'docs/RELEASE.md' -Destination $notes
+    Set-Content -LiteralPath $notes -Value $releaseNotes -Encoding utf8NoBOM
     Add-Content -LiteralPath $notes -Value "`n`n[GitHub Actions #$run](https://github.com/$repo/actions/runs/$run) · [Source $sha](https://github.com/$repo/commit/$sha)"
     gh release create $tag --repo $repo --verify-tag --draft --title "RosenZu $version · Windows x64" --notes-file $notes
     $draft = Get-ReleaseDraft

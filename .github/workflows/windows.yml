@@ -20,6 +20,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Require a finalized changelog for the tag
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: ./scripts/release-notes.ps1 -Tag $env:GITHUB_REF_NAME | Out-Null
       - uses: actions/setup-node@v4
         with:
           node-version: 22
