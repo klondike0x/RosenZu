@@ -1,6 +1,6 @@
 # RosenZu · Документация / Documentation
 
-Начните с [руководства на русском](../README.md) или [английской версии](README.en.md).
+[English guide](../README.md) · [Руководство на русском](README.ru.md)
 
 ## Работа с программой / Using RosenZu
 
