@@ -12,14 +12,11 @@ function Read-ReleaseApi([string]$Path) {
 function Get-ReleaseDraft {
     $items = @(Read-ReleaseApi 'releases?per_page=100' | Where-Object tag_name -CEQ $tag)
     if ($items.Count -gt 1 -or ($items.Count -and !$items[0].draft)) { throw 'Release already exists' }
-    if ($items.Count) {
-        Assert-ActionsDraft $items[0]
-        return $items[0]
-    }
+    if ($items.Count) { return $items[0] }
 }
 
 function Assert-ActionsDraft($Draft) {
-    if (!$Draft.draft -or $Draft.tag_name -cne $tag -or
+    if (!$Draft.id -or !$Draft.draft -or $Draft.tag_name -cne $tag -or
         $Draft.author.login -cne 'github-actions[bot]' -or $Draft.author.type -ne 'Bot') {
         throw 'Only drafts created by github-actions[bot] for the current tag can be published'
     }
@@ -80,13 +77,19 @@ $files += 'SHA256SUMS.txt'
 $draft = Get-ReleaseDraft
 if (!$draft) {
     if ($VerifyOnly) { throw 'Draft required for local verification' }
-    $notes = Join-Path $work 'notes.md'
-    Set-Content -LiteralPath $notes -Value $releaseNotes -Encoding utf8NoBOM
-    Add-Content -LiteralPath $notes -Value "`n`n[GitHub Actions #$run](https://github.com/$repo/actions/runs/$run) · [Source $sha](https://github.com/$repo/commit/$sha)"
-    gh release create $tag --repo $repo --verify-tag --draft --title "RosenZu $version · Windows x64" --notes-file $notes
-    $draft = Get-ReleaseDraft
+    # A new draft may not appear in the releases list immediately. Use the POST response.
+    if ((Read-ReleaseApi "commits/refs/tags/$tag").sha -ne $sha) { throw 'Tag moved before draft creation' }
+    $request = Join-Path $work 'draft.json'
+    @{
+        tag_name = $tag
+        target_commitish = $sha
+        draft = $true
+        name = "RosenZu $version · Windows x64"
+        body = "$releaseNotes`n`n[GitHub Actions #$run](https://github.com/$repo/actions/runs/$run) · [Source $sha](https://github.com/$repo/commit/$sha)"
+    } | ConvertTo-Json | Set-Content -LiteralPath $request -Encoding utf8NoBOM
+    $draft = gh api --method POST "repos/$repo/releases" --input $request | ConvertFrom-Json
 }
-if (!$draft.draft) { throw 'No draft' }
+Assert-ActionsDraft $draft
 foreach ($name in $files) {
     if ($name -cnotin $draft.assets.name -and !$VerifyOnly) {
         gh release upload $tag (Join-Path $work $name) --repo $repo
