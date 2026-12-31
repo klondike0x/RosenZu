@@ -1,9 +1,9 @@
 import { tr } from '@/i18n';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { invoke, isTauri } from '@tauri-apps/api/core';
+import { useState } from 'react';
+import { isTauri } from '@tauri-apps/api/core';
 import { Bot, Copy, ArrowLeft } from 'lucide-react';
 import { DialogTitle, DialogDescription } from './components/ui/dialog';
-import { planRoad, snapshot } from './agentPlan';
+import type { useAgentSession } from './useAgentSession';
 import type { Road } from './Board';
 import './agents.css';
 
@@ -11,110 +11,28 @@ export function AgentPanel({
   road,
   back,
   apply,
-  settings,
+  session,
 }: {
   road: Road;
   back: () => void;
   apply: (road: Road) => void;
-  settings?: (status: string) => React.ReactNode;
+  session: ReturnType<typeof useAgentSession>;
 }) {
-  const [path, setPath] = useState('');
-  const [port, setPort] = useState(0);
-  const [preferred, prefer] = useState('');
-  const [control, allow] = useState(false);
-  const [busy, lock] = useState(false);
-  const [error, warn] = useState('');
   const [copied, copy] = useState(false);
-  const [preview, show] = useState<Road>();
-  const connection = useRef({ token: '', revision: '' });
-  const { token, revision } = connection.current;
-  const alive = useRef(false);
-  const visible = !settings;
-  useEffect(() => {
-    if (visible && !path && isTauri())
-      invoke<string>('mcp_path')
-        .then(setPath)
-        .catch((e) => warn(tr(String(e))));
-  }, [visible, path]);
-  useEffect(() => {
-    alive.current = true;
-    return () => {
-      alive.current = false;
-      if (isTauri() && connection.current.token)
-        void invoke('mcp_close', { token: connection.current.token });
-    };
-  }, []);
-  const stop = useCallback(async () => {
-    await invoke('mcp_close', { token });
-    connection.current = { token: '', revision: '' };
-    setPort(0);
-    allow(false);
-  }, [token]);
-  async function toggle() {
-    lock(true);
-    warn('');
-    try {
-      if (port) await stop();
-      else {
-        const preferredPort = Number(preferred);
-        if (
-          preferred &&
-          (!Number.isInteger(preferredPort) || preferredPort < 1024 || preferredPort > 65535)
-        )
-          throw Error(tr('Укажите порт от 1024 до 65535 или оставьте поле пустым.'));
-        connection.current = { token: crypto.randomUUID(), revision: crypto.randomUUID() };
-        const current = connection.current;
-        const p = await invoke<number>('mcp_open', {
-          token: current.token,
-          preferredPort,
-          snapshot: snapshot(road, current.revision),
-        });
-        if (!alive.current) await invoke('mcp_close', { token: current.token });
-        else setPort(p);
-      }
-    } catch (e) {
-      warn(tr(String(e)));
-    } finally {
-      lock(false);
-    }
-  }
-  async function permission(enabled: boolean) {
-    lock(true);
-    try {
-      await invoke('mcp_control', { token, enabled });
-      allow(enabled);
-    } catch (e) {
-      warn(tr(String(e)));
-    } finally {
-      lock(false);
-    }
-  }
-  useEffect(() => {
-    if (!port || busy) return;
-    let cancelled = false;
-    const timer = setInterval(async () => {
-      try {
-        const raw = await invoke<unknown>('mcp_poll', { token });
-        if (cancelled || !raw) return;
-        clearInterval(timer);
-        const next = planRoad(road, revision, raw);
-        await stop();
-        show(next);
-      } catch (e) {
-        if (cancelled) return;
-        clearInterval(timer);
-        await stop();
-        warn(tr(String(e)));
-      }
-    }, 700);
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-    };
-  }, [busy, port, token, revision, road, stop]);
-  // Keep the session and polling alive while displaying the parent settings page.
-  if (settings)
-    return settings(preview ? tr('План на проверку') : port ? tr('Доступ открыт') : 'MCP');
+  const {
+    path,
+    port,
+    preferred,
+    prefer,
+    control,
+    busy,
+    error,
+    warn,
+    preview,
+    show,
+    toggle,
+    permission,
+  } = session;
   const command = "codex mcp add rosenzu -- '" + path.replaceAll("'", "''") + "'";
   const oldTasks = new Set(road.stages.flatMap((s) => s.tasks.map((t) => t.id)));
   return (
@@ -223,7 +141,7 @@ export function AgentPanel({
           </div>
           <p>
             {tr(
-              'Возврат к настройкам сохраняет доступ. Сеанс завершится при закрытии настроек, получении плана или через 15 минут. Агент получает названия, статусы и связи. Облачный клиент может отправить их своей модели.',
+              'После закрытия настроек доступ к снимку карты остаётся открытым до 15 минут. Отключите его кнопкой рядом с MCP на верхней панели. Агент получает названия, статусы и связи. Облачный клиент может отправить их своей модели.',
             )}
           </p>
           {path ? (

@@ -6,7 +6,7 @@ English is the default. Choose Settings → Interface language to switch to Russ
 1. Go to Settings → AI agents → Connect via MCP.
 2. Copy the command for Codex, run it once in PowerShell, then restart Codex. For other clients, use stdio and specify the full path to rosenzu-mcp.exe without arguments. The client starts the server for you.
 3. Open a roadmap and return to AI agents. Leave the local port blank for automatic selection. This port is internal to RosenZu.
-4. Enable reading and accepting proposals. Keep the dialog open. Access ends when the dialog closes, a plan arrives, or 15 minutes pass.
+4. Enable reading and accepting proposals. Close Settings and use the MCP indicator in the top bar to return. Click × beside it to disconnect. Access ends on map change, when hidden in the tray, when a plan arrives or after 15 minutes.
 5. Ask your client to read the roadmap using read_map and submit a plan using propose_plan. For example, ask it to plan a game launch with parallel art and programming branches that join before testing.
 6. Review the proposal and select Apply plan or Reject. Ctrl+Z undoes an applied plan. Use File → Save to save the roadmap.
 

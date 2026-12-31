@@ -235,7 +235,7 @@
   "Доступ открыт": "Access enabled",
   "Доступ закрыт": "Access disabled",
   "План на проверку": "Plan ready for review",
-  "Возврат к настройкам сохраняет доступ. Сеанс завершится при закрытии настроек, получении плана или через 15 минут. Агент получает названия, статусы и связи. Облачный клиент может отправить их своей модели.": "Returning to settings keeps access open. The session ends when you close settings, receive a plan or reach 15 minutes. The agent receives titles, statuses and connections. A cloud client may send them to its model.",
+  "После закрытия настроек доступ к снимку карты остаётся открытым до 15 минут. Отключите его кнопкой рядом с MCP на верхней панели. Агент получает названия, статусы и связи. Облачный клиент может отправить их своей модели.": "Access to the snapshot stays open for up to 15 minutes after you close settings. Use the button next to MCP in the top bar to disconnect. The agent receives titles, statuses and connections. A cloud client may send them to its model.",
   "Подключение по MCP": "Connect via MCP",
   "Выполните один раз в PowerShell и перезапустите Codex. Для других клиентов выберите stdio и укажите путь к программе без аргументов.": "Run this once in PowerShell, then restart Codex. For other clients, select stdio and specify the executable path without arguments.",
   "Выделите и скопируйте команду вручную.": "Select and copy the command manually.",

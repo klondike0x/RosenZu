@@ -299,7 +299,7 @@ it('confirms map deletion, keeps other maps and restores the last map with undo'
   expect(screen.getByText('Новая подзадача')).toBeTruthy();
 });
 
-it('keeps the same MCP session across settings navigation and closes it with the dialog', async () => {
+it('keeps the same MCP session on the canvas until explicitly disconnected', async () => {
   render(
     <AppProviders>
       <Board />
@@ -339,7 +339,24 @@ it('keeps the same MCP session across settings navigation and closes it with the
     expect(call.mock.calls.some(([name]) => name === 'mcp_close')).toBe(false);
     fireEvent.click(screen.getByText('К настройкам'));
     fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(screen.getByText('MCP · 49746')).toBeVisible();
+    call.mockClear();
+    await waitFor(() => expect(call).toHaveBeenCalledWith('mcp_poll', { token: session.token }), {
+      timeout: 2500,
+    });
+    fireEvent.click(screen.getByTitle('Настройки'));
+    fireEvent.click(screen.getByText('ИИ-агенты'));
+    expect(screen.getByLabelText('Разрешить ИИ читать эту карту')).toBeChecked();
+    expect(screen.getByLabelText('Принимать планы на проверку')).toBeChecked();
+    expect(screen.getByLabelText('Локальный порт')).toHaveValue(49746);
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
+    expect(call.mock.calls.some(([name]) => name === 'mcp_close' || name === 'mcp_open')).toBe(
+      false,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыть доступ' }));
     await waitFor(() => expect(call).toHaveBeenCalledWith('mcp_close', { token: session.token }));
+    expect(screen.queryByText('MCP · 49746')).toBeNull();
   } finally {
     vi.unstubAllGlobals();
   }

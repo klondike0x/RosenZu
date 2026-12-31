@@ -27,7 +27,7 @@ import {
   type NodeProps,
   MarkerType,
 } from '@xyflow/react';
-import { memo, useEffect, useLayoutEffect, useMemo, useState, useRef } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useState, useRef } from 'react';
 import {
   Trash2,
   Search,
@@ -61,6 +61,7 @@ import { tools, type Mark, markBounds, portInsets } from './marks';
 import { useBoardPalette } from './board-theme';
 import { useWheelZoom } from './useWheelZoom';
 import { AgentPanel } from './AgentPanel';
+import { useAgentSession } from './useAgentSession';
 import { Backups } from './Backups';
 import './palette.css';
 import { Dialog, DialogTitle, DialogDescription, DialogContent } from './components/ui/dialog';
@@ -1011,6 +1012,7 @@ function Workspace() {
   const flow = useReactFlow();
   const confirm = useConfirm();
   const [dialog, openPanel] = useState('');
+  const agent = useAgentSession(road, dialog === 'agents');
   const [profile, rename] = useState(() => localStorage.getItem('localName') ?? '');
   const palette = useBoardPalette();
   const [timeline, setTimeline] = useState(() => localStorage.getItem('timeline') !== 'off');
@@ -1157,17 +1159,22 @@ function Workspace() {
     select([]);
   }
 
-  function install(data: Road[], p: string, active?: string) {
-    set(createHistory(data));
-    pick(data.find((r) => r.id === active)?.id ?? data[0].id);
-    mark(data);
-    file(p);
-    setDraft(!p);
-    select([]);
-    selectGroup([]);
-    setFocus(false);
-    fail(undefined);
-  }
+  const resetAgent = agent.reset;
+  const install = useCallback(
+    (data: Road[], p: string, active?: string) => {
+      resetAgent();
+      set(createHistory(data));
+      pick(data.find((r) => r.id === active)?.id ?? data[0].id);
+      mark(data);
+      file(p);
+      setDraft(!p);
+      select([]);
+      selectGroup([]);
+      setFocus(false);
+      fail(undefined);
+    },
+    [resetAgent],
+  );
   useEffect(() => {
     if (!isTauri()) return;
     let cancelled = false;
@@ -1187,7 +1194,7 @@ function Workspace() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [install]);
   useEffect(() => {
     if (!starting && isTauri()) localStorage.setItem('lastMap', road.id);
   }, [starting, road.id]);
@@ -1471,6 +1478,7 @@ function Workspace() {
     report,
     () => {
       // Hiding the workspace must not keep an unattended agent session open.
+      agent.disconnect();
       if (dialog === 'agents' || dialog === 'settings') openPanel('');
     },
   );
@@ -1668,6 +1676,26 @@ function Workspace() {
                     ? tr('Черновик сохранён')
                     : tr('Без файла')}
         </small>
+        {(!!agent.port || agent.preview || agent.error) && (
+          <div className="mcp-indicator">
+            <button title={agent.error || agent.status} onClick={() => openPanel('agents')}>
+              {agent.preview
+                ? tr('План на проверку')
+                : agent.port
+                  ? 'MCP · ' + agent.port
+                  : 'MCP !'}
+            </button>
+            {!!agent.port && (
+              <button
+                title={tr('Закрыть доступ')}
+                aria-label={tr('Закрыть доступ')}
+                onClick={agent.disconnect}
+              >
+                <ExitIcon size={13} />
+              </button>
+            )}
+          </div>
+        )}
         {updates.release && (
           <button
             className="update-ready"
@@ -1788,25 +1816,21 @@ function Workspace() {
                 ))}
               </div>
             </>
-          ) : dialog === 'agents' || dialog === 'settings' ? (
+          ) : dialog === 'settings' ? (
+            <SettingsPanel
+              updates={() => openPanel('updates')}
+              available={updates.release?.version}
+              agents={() => openPanel('agents')}
+              agentStatus={agent.status}
+              {...{ profile, rename, mini, setMini, timeline, setTimeline, palette }}
+            />
+          ) : dialog === 'agents' ? (
             <AgentPanel
-              key={road.id}
               road={road}
-              settings={
-                dialog === 'settings'
-                  ? (agentStatus) => (
-                      <SettingsPanel
-                        updates={() => openPanel('updates')}
-                        available={updates.release?.version}
-                        agents={() => openPanel('agents')}
-                        agentStatus={agentStatus}
-                        {...{ profile, rename, mini, setMini, timeline, setTimeline, palette }}
-                      />
-                    )
-                  : undefined
-              }
+              session={agent}
               back={() => openPanel('settings')}
               apply={(next) => {
+                agent.reset();
                 change(next);
                 select([]);
                 openPanel('');

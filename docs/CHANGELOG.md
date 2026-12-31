@@ -2,6 +2,10 @@
 
 [Release archive / Описания выпусков](https://github.com/klondike0x/RosenZu/tree/main/.github/changelog) · [0.1.0](https://github.com/klondike0x/RosenZu/blob/main/.github/changelog/0.1.0.md)
 
+## [0.1.2](https://github.com/klondike0x/RosenZu/blob/main/.github/changelog/0.1.2.md) · MCP access on the canvas
+
+Closing Settings now keeps the current MCP session open. Click MCP on the canvas to review a proposal or × beside it to disconnect.
+
 ## [0.1.1](https://github.com/klondike0x/RosenZu/blob/main/.github/changelog/0.1.1.md) · MCP session fix
 
 Returning from AI agents to Settings keeps the MCP connection open with the same port and permissions. Closing Settings still ends the session.
