@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+package-lock.json
+examples/*.html
+src-tauri/target
+src-tauri/icons
+src-tauri/gen

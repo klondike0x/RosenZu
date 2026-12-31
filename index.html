@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/src-tauri/icons/32x32.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="RosenZu — an open-source desktop app for creating and sharing roadmaps."
+    />
+    <title>RosenZu</title>
+    <link rel="stylesheet" href="/src/launch.css" />
+  </head>
+  <body>
+    <div id="launch-screen" aria-hidden="true" data-tauri-drag-region>
+      <div class="launch-brand">
+        <img src="/src-tauri/icons/128x128.png" alt="" width="68" height="68" />
+        <div>Rosen<span>Zu</span></div>
+        <svg viewBox="0 0 196 26" width="196" height="26" fill="none">
+          <path d="M5 18H52C72 18 70 7 90 7H106C126 7 124 18 144 18H191" />
+          <path
+            class="launch-route"
+            pathLength="1"
+            d="M5 18H52C72 18 70 7 90 7H106C126 7 124 18 144 18H191"
+          />
+          <circle cx="5" cy="18" r="3" />
+          <circle cx="98" cy="7" r="4" />
+          <circle cx="191" cy="18" r="3" />
+        </svg>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

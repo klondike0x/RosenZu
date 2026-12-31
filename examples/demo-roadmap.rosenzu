@@ -1,0 +1,125 @@
+{
+  "format": "rosenzu",
+  "version": 1,
+  "title": "Запуск RosenZu",
+  "createdAt": "2026-01-12T09:00:00.000Z",
+  "updatedAt": "2026-02-03T16:40:00.000Z",
+  "milestones": [
+    {
+      "id": "m_research",
+      "title": "Исследование",
+      "status": "done",
+      "date": "2026-01-30",
+      "description": "Понять, как команды ведут дорожные карты и почему бросают инструменты."
+    },
+    {
+      "id": "m_mvp",
+      "title": "MVP",
+      "status": "in_progress",
+      "date": "2026-03-15",
+      "description": "Минимальная версия: этапы, задачи, связи, сохранение в файл."
+    },
+    {
+      "id": "m_launch",
+      "title": "Публичный запуск",
+      "status": "planned",
+      "date": "2026-05-01"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t_interviews",
+      "milestoneId": "m_research",
+      "title": "Интервью с 12 командами",
+      "progress": 100,
+      "x": 0,
+      "y": 160,
+      "notes": "Команды хотят делиться картой файлом, а не ссылкой на чужой сервис. Главное возражение — «ещё один инструмент»: если карту нельзя открыть без установки, её не откроют. Проверили 12 команд, три сценария повторились у всех.",
+      "priority": "high",
+      "subtasks": [
+        { "id": "s_recruit", "title": "Набрать 12 команд", "done": true },
+        { "id": "s_script", "title": "Сценарий интервью", "done": true },
+        { "id": "s_calls", "title": "Записать и расшифровать звонки", "done": true },
+        { "id": "s_insights", "title": "Свести выводы в заметку", "done": true },
+        { "id": "s_hypothesis", "title": "Проверить гипотезу про файл", "done": true },
+        { "id": "s_rivals", "title": "Сравнить с Linear и Notion", "done": true },
+        { "id": "s_align", "title": "Согласовать выводы с командой", "done": true }
+      ]
+    },
+    {
+      "id": "t_competitors",
+      "milestoneId": "m_research",
+      "title": "Разбор конкурентов",
+      "progress": 100,
+      "x": 0,
+      "y": 720,
+      "priority": "medium",
+      "subtasks": [
+        { "id": "s_list", "title": "Список из 8 сервисов", "done": true },
+        { "id": "s_pricing", "title": "Сравнить тарифы", "done": true }
+      ]
+    },
+    {
+      "id": "t_editor",
+      "milestoneId": "m_mvp",
+      "title": "Экран создания карты",
+      "progress": 40,
+      "x": 464,
+      "y": 160,
+      "notes": "Один холст, этапы рамками, задачи карточками. Без модальных мастеров.",
+      "priority": "high",
+      "subtasks": [
+        { "id": "s_canvas", "title": "Холст с панорамированием", "done": true },
+        { "id": "s_frames", "title": "Рамки этапов", "done": true },
+        { "id": "s_card", "title": "Карточка задачи с чеклистом", "done": false },
+        { "id": "s_panel", "title": "Панель свойств", "done": false },
+        { "id": "s_keys", "title": "Горячие клавиши", "done": false }
+      ]
+    },
+    {
+      "id": "t_save",
+      "milestoneId": "m_mvp",
+      "title": "Сохранение в .rosenzu",
+      "progress": 50,
+      "x": 464,
+      "y": 616,
+      "subtasks": [
+        { "id": "s_format", "title": "Схема и миграции", "done": true },
+        { "id": "s_autosave", "title": "Автосохранение в настольной сборке", "done": false }
+      ]
+    },
+    {
+      "id": "t_export",
+      "milestoneId": "m_mvp",
+      "title": "Экспорт в PNG и SVG",
+      "progress": 33,
+      "x": 464,
+      "y": 936,
+      "priority": "low",
+      "subtasks": [
+        { "id": "s_png", "title": "Растровый экспорт", "done": true },
+        { "id": "s_svg", "title": "Векторный экспорт", "done": false },
+        { "id": "s_scale", "title": "Масштаб 2x для retina", "done": false }
+      ]
+    },
+    {
+      "id": "t_landing",
+      "milestoneId": "m_launch",
+      "title": "Лендинг и документация",
+      "progress": 0,
+      "x": 928,
+      "y": 160,
+      "priority": "medium",
+      "subtasks": [
+        { "id": "s_hero", "title": "Первый экран с примером карты", "done": false },
+        { "id": "s_docs", "title": "Описание формата файла", "done": false }
+      ]
+    }
+  ],
+  "links": [
+    { "id": "l_1", "from": "t_interviews", "to": "t_competitors" },
+    { "id": "l_2", "from": "t_competitors", "to": "t_editor" },
+    { "id": "l_3", "from": "t_editor", "to": "t_save" },
+    { "id": "l_4", "from": "t_export", "to": "t_landing" }
+  ]
+}

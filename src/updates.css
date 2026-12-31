@@ -1,0 +1,58 @@
+.desk header > button.update-ready {
+  padding: 0;
+  color: var(--tint-light, #d2b6ff);
+  background: var(--tint-active, #35264d);
+}
+.update-card {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--tint-line, #413351);
+  border-radius: 14px;
+  background: var(--paper, #110d1b);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.update-card b {
+  font-size: 18px;
+  color: var(--tint-light, #d7c3ff);
+}
+.update-card p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 23vh;
+  overflow: auto;
+}
+.update-card progress {
+  width: 100%;
+  accent-color: var(--map-accent, #b595ff);
+}
+.update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.update-actions:empty {
+  display: none;
+}
+.update-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: var(--tint-active, #35264d);
+  color: inherit;
+}
+.update-actions button:first-child {
+  background: var(--map-accent, #b595ff);
+  color: var(--accent-ink, #150d21);
+  font-weight: 650;
+}
+.update-actions button:disabled {
+  opacity: 0.55;
+}
+.update-actions button:enabled:hover {
+  filter: brightness(1.09);
+}

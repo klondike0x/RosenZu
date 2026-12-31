@@ -1,0 +1,23 @@
+{
+  "bundle": {
+    "windows": {
+      "webviewInstallMode": { "type": "skip" }
+    }
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "RosenZu",
+        "backgroundColor": "#0d0a14",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 960,
+        "minHeight": 600,
+        "center": true,
+        "resizable": true,
+        "decorations": false
+      }
+    ]
+  }
+}

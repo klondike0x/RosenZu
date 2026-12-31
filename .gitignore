@@ -1,0 +1,47 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+*.local
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.key
+*.key.pub
+*.sig
+latest.json
+*.tsbuildinfo
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/gen/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Release output and local workspaces
+ref/
+examples/*
+!examples/sky-post.png
+*.sqlite
+*.sqlite-*
+*.rosenzu
+!examples/demo-roadmap.rosenzu
+*.db
+*.db-*
+*.msi
+*.exe
+RosenZu-portable.zip
+*.wsb
+
+# Logs
+*.log
+npm-debug.log*

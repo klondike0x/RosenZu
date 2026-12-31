@@ -1,0 +1,71 @@
+.window-bar {
+  display: flex;
+  height: 34px;
+  align-items: center;
+  padding: 0 5px 0 0;
+  gap: 2px;
+  user-select: none;
+  color: var(--ink, #eeeaf9);
+  background:
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--map-accent, #ae8aff) 14%, transparent),
+      transparent 340px
+    ),
+    var(--tint-panel, #110e1b);
+  border-bottom: 1px solid var(--tint-line, #292237);
+}
+.window-bar + .desk {
+  position: relative;
+  height: calc(100dvh - 34px);
+}
+.window-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 13px;
+  flex: 1;
+  height: 100%;
+  font:
+    720 13px 'Manrope Variable',
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.window-brand > * {
+  pointer-events: none;
+}
+.window-brand img {
+  width: 18px;
+  height: 18px;
+}
+.window-brand b {
+  color: var(--tint-light, #c2a6ff);
+}
+.window-bar button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 25px;
+  border-radius: 6px;
+  color: color-mix(in srgb, currentColor 77%, transparent);
+  transition:
+    background-color 140ms,
+    color 140ms;
+}
+.window-bar button:hover {
+  background-color: var(--tint-active, #35294b);
+  color: inherit;
+}
+.window-bar button:last-child:hover {
+  background-color: #cc304a;
+  color: white;
+}
+.window-bar svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 1.8;
+}
+.window-bar button:last-child svg {
+  width: 16px;
+  height: 16px;
+}

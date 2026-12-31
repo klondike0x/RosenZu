@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens. Colours are stored as bare HSL components so Tailwind can apply opacity.
+ * The dark theme follows the reference palette: a near-black violet canvas (#0A070C),
+ * violet-tinted cards (#171122), a violet accent (#A47FF4) and a mint "done" green (#55B991).
+ * Status colours stay distinguishable with deuteranopia/protanopia (grey / blue / mint / amber)
+ * and are always paired with an icon and a text label in the interface.
+ */
+@layer base {
+  :root {
+    --background: 260 25% 98%;
+    --foreground: 260 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 260 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 260 25% 12%;
+    --primary: 259 72% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 260 20% 96%;
+    --secondary-foreground: 260 25% 16%;
+    --muted: 260 20% 96%;
+    --muted-foreground: 258 10% 45%;
+    --accent: 259 60% 96%;
+    --accent-foreground: 259 55% 38%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 18% 90%;
+    --input: 260 18% 88%;
+    --ring: 259 72% 60%;
+    --canvas: 260 25% 97%;
+    --frame: 260 30% 97%;
+    --frame-border: 260 20% 88%;
+    --panel: 0 0% 100%;
+    --panel-foreground: 260 25% 12%;
+    --link: 260 16% 38%;
+    --link-active: 259 72% 54%;
+    --grid-dot: 260 14% 84%;
+    --radius: 0.625rem;
+
+    --shadow-card: 0 1px 2px 0 rgb(24 18 38 / 0.06), 0 10px 28px -18px rgb(24 18 38 / 0.28);
+    --shadow-frame: 0 1px 2px 0 rgb(24 18 38 / 0.04);
+
+    --status-planned: 258 8% 46%;
+    --status-in-progress: 214 85% 50%;
+    --status-done: 156 55% 32%;
+    --status-blocked: 27 90% 44%;
+
+    --priority-low: 258 10% 46%;
+    --priority-medium: 32 90% 38%;
+    --priority-high: 8 75% 45%;
+  }
+
+  .dark {
+    --background: 266 32% 6%;
+    --foreground: 262 33% 93%;
+    --card: 261 33% 10%;
+    --card-foreground: 262 33% 93%;
+    --popover: 261 33% 11%;
+    --popover-foreground: 262 33% 93%;
+    --primary: 259 84% 73%;
+    --primary-foreground: 262 45% 8%;
+    --secondary: 260 24% 15%;
+    --secondary-foreground: 262 30% 92%;
+    --muted: 260 24% 14%;
+    --muted-foreground: 258 14% 66%;
+    --accent: 261 28% 18%;
+    --accent-foreground: 259 84% 86%;
+    --destructive: 0 74% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 24% 15%;
+    --input: 261 26% 19%;
+    --ring: 259 84% 73%;
+    --canvas: 276 26% 4%;
+    /* Frame shell from the reference: #110D1C with a #26203A border, a step darker than the cards. */
+    --frame: 256 37% 8%;
+    --frame-border: 254 29% 17.5%;
+    --panel: 261 32% 8%;
+    --panel-foreground: 262 33% 92%;
+    /* Links: a light curve on the near-black canvas, highlighted in violet when selected. */
+    --link: 262 30% 92%;
+    --link-active: 259 84% 73%;
+    --grid-dot: 262 20% 13%;
+    --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.45), 0 18px 40px -28px rgb(0 0 0 / 0.9);
+    --shadow-frame: none;
+
+    --status-planned: 258 12% 62%;
+    --status-in-progress: 214 88% 68%;
+    --status-done: 155 55% 58%;
+    --status-blocked: 28 88% 62%;
+
+    --priority-low: 258 12% 64%;
+    --priority-medium: 38 92% 64%;
+    --priority-high: 10 90% 66%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings:
+      'cv11' 1,
+      'ss01' 1;
+    font-family:
+      'Manrope Variable',
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      sans-serif;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring/70 ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.28);
+  }
+}
+
+@layer components {
+  /* Flat near-black canvas: the reference has no gradient, only a faint dot grid. */
+  .canvas-grid {
+    background-color: hsl(var(--canvas));
+  }
+}
+
+/* React Flow theme bridge: the library draws its own controls, so map its variables
+ * to our tokens instead of overriding every element by hand. */
+.react-flow {
+  --xy-background-color: hsl(var(--canvas));
+  --xy-minimap-background-color: hsl(var(--card));
+  --xy-controls-button-background-color: hsl(var(--card));
+  --xy-controls-button-background-color-hover: hsl(var(--secondary));
+  --xy-controls-button-color: hsl(var(--foreground));
+  --xy-controls-button-border-color: hsl(var(--border));
+  --xy-edge-stroke: hsl(var(--link));
+  --xy-edge-stroke-selected: hsl(var(--link-active));
+  --xy-connectionline-stroke: hsl(var(--link));
+}
+
+.react-flow__minimap {
+  @apply overflow-hidden rounded-lg border border-border shadow-card;
+}
+
+.react-flow__controls {
+  @apply overflow-hidden rounded-lg border border-border shadow-card;
+}
+
+.react-flow__controls-button {
+  @apply h-8 w-8 border-b-0;
+}
+
+.react-flow__handle {
+  @apply size-2.5 border-2 border-canvas bg-primary;
+}
+
+@keyframes ros-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ros-fade-in {
+  animation: ros-fade-in 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ros-fade-in {
+    animation: none;
+  }
+}

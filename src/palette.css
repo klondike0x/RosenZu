@@ -1,0 +1,300 @@
+.pref-language,
+.pref-language .theme-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pref-language {
+  font-size: 12px;
+  font-weight: 580;
+  margin: 0 0 14px;
+}
+.pref-language button {
+  border-radius: 8px;
+  font-size: 12px;
+  padding: 6px 12px;
+  color: var(--soft-ink, #c5bbda);
+}
+.pref-language button[aria-pressed='true'] {
+  background: var(--tint-active, #35294b);
+  color: var(--tint-light, #eadfff);
+}
+.theme-choice {
+  padding: 3px;
+  border-radius: 11px;
+  background: #0f0b18;
+  gap: 4px;
+}
+.palette .theme-choice button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 33px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.theme-choice svg {
+  width: 15px;
+  height: 15px;
+}
+.palette .theme-choice button[aria-pressed='true'] {
+  background: var(--tint-active, #35294b);
+  color: var(--tint-light, #eadfff);
+  box-shadow: 0 1px 5px #09032419;
+}
+.palette .swatches button {
+  transition: transform 120ms;
+}
+.palette .swatches button:hover {
+  transform: translateY(-2px);
+}
+@property --wave-radius {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes reveal-theme {
+  from {
+    --wave-radius: 0px;
+  }
+  to {
+    --wave-radius: 155vmax;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-board-theme]::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html[data-board-theme]::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: reveal-theme 600ms cubic-bezier(0.36, 0.1, 0.25, 1) both;
+    mask-image: radial-gradient(
+      circle at var(--reveal-x) var(--reveal-y),
+      #000 calc(var(--wave-radius) - 12vmax),
+      transparent var(--wave-radius)
+    );
+  }
+}
+html[data-board-theme='light'] {
+  --tint-panel: color-mix(in srgb, var(--map-accent) 3%, white);
+  --tint-card: white;
+  --tint-active: color-mix(in srgb, var(--map-accent) 24%, #faf9ff);
+  --tint-line: color-mix(in srgb, var(--map-accent) 11%, #e0e1e9);
+  --tint-light: color-mix(in srgb, var(--map-accent) 38%, #181426);
+  --paper: #f2f1f7;
+  --ink: #242137;
+  --soft-ink: #605c73;
+  --wire-color: #645e7b;
+  --overview-mask: #68608b14;
+  --selected-wire: #7745cf;
+  --lift: 0 3px 14px #2215450d, 0 1px 3px #201c3808;
+}
+html[data-board-theme='light'] {
+  & .desk,
+  & .board-menu,
+  & .board-settings {
+    color-scheme: light;
+    color: var(--ink);
+  }
+  & .desk {
+    background: var(--map-canvas);
+  }
+  & :is(.board-menu, .board-settings) {
+    box-shadow: 0 15px 48px #24183424;
+  }
+  &
+    :is(
+      .pref-name input,
+      .theme-choice,
+      .board-menu kbd,
+      .export-menu kbd,
+      .board-menu .menu-rule
+    ) {
+    color: var(--ink);
+    background: var(--paper);
+    border-color: var(--tint-line);
+  }
+  &
+    :is(
+      .palette p,
+      .palette button,
+      .pref-hint,
+      .board-menu svg,
+      .pref-name svg,
+      .pref-options svg
+    ) {
+    color: var(--soft-ink);
+  }
+  & .palette input[type='color'] {
+    border-color: #ccc7dc;
+  }
+  & .swatches button[aria-pressed='true'] {
+    outline-color: var(--tint-light);
+  }
+  & .pref-switch[data-state='unchecked'] {
+    background: #b3b0c1;
+  }
+  & .palette,
+  & .pref-options {
+    border-color: var(--tint-line);
+  }
+  & .board-menu [role='menuitem'][data-highlighted] {
+    background: var(--tint-active);
+    color: var(--ink);
+  }
+  &
+    .desk
+    :is(
+      .dock,
+      .floating,
+      .frame,
+      .history,
+      .overview,
+      .mark-actions,
+      .welcome,
+      .wire-editor,
+      .timeline,
+      .mode-tip
+    ) {
+    box-shadow: var(--lift);
+    color: var(--ink);
+    border-color: var(--tint-line);
+  }
+  & .desk :is(.wire-editor, .timeline, .mode-tip, .mark-actions, .dock, .history) {
+    background: var(--tint-panel);
+  }
+  &
+    .desk
+    :is(
+      .wire-editor select,
+      .mark-actions select,
+      .map-title input:focus,
+      aside input,
+      aside select,
+      aside textarea,
+      nav .library-search input[type='search'],
+      .scale,
+      .meter > div,
+      .tabs
+    ) {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--tint-line);
+  }
+  &
+    .desk
+    :is(
+      nav button.row,
+      nav button.sub,
+      .map-title,
+      .map-title input,
+      .dock output,
+      .frame h2,
+      .ticket button,
+      .overview button,
+      .floating button,
+      header button.file-trigger,
+      .profile span
+    ) {
+    color: var(--ink);
+  }
+  &
+    .desk
+    :is(
+      header .crumb,
+      header small,
+      header .summary,
+      header > button:not(.export),
+      nav .line strong,
+      nav .caption,
+      nav .line button svg,
+      nav button.stage-toggle,
+      nav b,
+      .meter b,
+      nav .map-symbol,
+      .profile small,
+      button.profile svg,
+      .floating kbd,
+      .frame p,
+      .frame .grip small,
+      .frame footer,
+      .frame .task-list > .append-task,
+      .ticket small,
+      .grip button,
+      aside label,
+      .wire-editor label,
+      .welcome p,
+      .dock button,
+      .history button,
+      .library-search svg
+    ) {
+    color: var(--soft-ink);
+  }
+  & .desk .frame footer,
+  & .desk .children {
+    border-color: var(--tint-line);
+  }
+  & .desk .frame .ticket:hover,
+  & .desk .ticket .sub-count {
+    background: var(--paper);
+    color: var(--soft-ink);
+  }
+  & .desk .ticket s,
+  & .desk .finished span:not(.stage-flag),
+  & .desk h2.finished {
+    color: #767286;
+  }
+  & .desk :is(.pill, .pill.started) {
+    background: var(--tint-active);
+    color: var(--tint-light);
+  }
+  & .desk .pill.finished {
+    background: #d7f6eb;
+    color: #086948;
+  }
+  & .desk .meter > div > div,
+  & .desk .started i::after {
+    background: #0baa75;
+  }
+  & .desk .started i {
+    border-color: #0baa75;
+  }
+  & .desk .rank-Высокий,
+  & .desk .ink {
+    color: #965600;
+  }
+  & .desk .rank-Средний {
+    color: #6b44b4;
+  }
+  & .desk .rank-Низкий {
+    color: #126c61;
+  }
+  & .desk .overview .react-flow__minimap {
+    background: var(--map-canvas);
+  }
+  & .desk .tick:not(.soon, .late, .complete) {
+    --tick: #706883;
+  }
+  & .desk header button.export:hover {
+    background: var(--tint-active);
+    color: var(--ink);
+  }
+  & .desk .mark-actions button:last-child,
+  & .board-menu .remove-map,
+  & .board-menu .remove-map svg,
+  & .desk .danger {
+    color: #af2345;
+  }
+  & .desk .mark-actions button[aria-pressed='true'] {
+    background: var(--tint-active);
+  }
+  & .desk .map-ring circle:first-child {
+    stroke: #d2cfdf;
+  }
+  & .desk .react-flow__edge.selected path {
+    stroke: var(--selected-wire);
+  }
+}

@@ -1,0 +1,242 @@
+.board-menu.file-actions {
+  max-height: min(80vh, var(--radix-dropdown-menu-content-available-height));
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.desk .stage-fold button.sub {
+  width: 100%;
+}
+.desk.presenting .body * {
+  pointer-events: none !important;
+}
+.board-settings:has(.extras) {
+  max-width: min(490px, 92vw);
+  overflow: auto;
+}
+.extras {
+  font-size: 13px;
+  min-width: 0;
+  --tile: var(--tint-active, #35294b);
+  --edge: var(--tint-line, #3a304b);
+  --hint: var(--tint-light, #c5adff);
+}
+.extras input {
+  width: 100%;
+  margin-bottom: 10px;
+  border: 1px solid var(--edge);
+  background: transparent;
+  color: inherit;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.extras input:focus {
+  outline: 1px solid var(--hint);
+}
+.cmd-list {
+  max-height: 49vh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.extras button,
+.bin-row,
+.stat-line,
+.show-controls,
+.group-actions,
+.show-controls button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.extras button {
+  padding: 10px 12px;
+  border-radius: 9px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+  transition: background 0.16s;
+}
+.cmd-list > button,
+.bin-row > button:only-child {
+  width: 100%;
+}
+.extras button:is(:hover, [data-active='true'], :focus-visible) {
+  background: var(--tile);
+}
+.extras kbd {
+  font: inherit;
+  font-size: 11px;
+  color: var(--hint);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.extras svg {
+  width: 16px;
+  height: 16px;
+  color: var(--hint);
+  flex: none;
+}
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.template-grid button {
+  border: 1px solid var(--edge);
+  padding: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.template-grid svg {
+  width: 22px;
+  height: 22px;
+}
+.extras small {
+  display: block;
+  opacity: 0.72;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.bin-row {
+  border-bottom: 1px solid var(--edge);
+  padding: 7px 0;
+}
+.bin-row > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stat-line {
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.stat-line strong {
+  font-size: 26px;
+  color: var(--hint);
+}
+.extras h3 {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  font-weight: 680;
+}
+.extras p {
+  overflow-wrap: anywhere;
+  margin-bottom: 6px;
+}
+.week {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: end;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+}
+.week span {
+  font-size: 11px;
+  text-align: center;
+}
+.week i {
+  display: block;
+  width: 24px;
+  border-radius: 4px;
+  background: var(--map-accent, #b093ff);
+  margin: 5px 0;
+}
+.desk .welcome .start-links button {
+  font-size: 12px;
+  padding: 6px 10px;
+  margin: 0 0 12px;
+  color: var(--tint-light, #c9b6fc);
+}
+.desk nav button.task-hit {
+  font-size: 11px;
+  text-align: left;
+  width: 100%;
+  padding: 4px 8px 4px 20px;
+  color: var(--tint-light, #c4aff9);
+}
+.desk.clean header,
+.desk.clean .floating,
+.desk.clean .mode-tip,
+.desk.clean .history,
+.desk.presenting .editor-slide {
+  display: none;
+}
+.presenting .body {
+  pointer-events: none;
+}
+.show-controls,
+.group-actions {
+  position: absolute;
+  z-index: 20;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 6px 30px #0002;
+  border-radius: 12px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.show-controls span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 45vw;
+}
+.group-actions {
+  bottom: 60px;
+}
+.snap-rule {
+  position: absolute;
+  background: var(--map-accent, #bf93ff);
+  pointer-events: none;
+}
+.desk .react-flow__nodesselection-rect,
+.desk .react-flow__selection {
+  border: 1px solid var(--map-accent, #b697ff);
+  background: color-mix(in srgb, var(--map-accent, #b697ff) 8%, transparent);
+}
+.desk .frame footer span[data-late='true'],
+.desk .ticket[data-late='true'] button small,
+.extras .late {
+  color: #ff879d;
+}
+html[data-board-theme='light']
+  :is(
+    .desk .frame footer span[data-late='true'],
+    .desk .ticket[data-late='true'] button small,
+    .extras .late
+  ) {
+  color: #b41a41;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk .meter > div > div {
+    transition:
+      width 330ms ease,
+      background 230ms;
+  }
+  .desk .meter[data-complete='true'] > div > div {
+    animation: finish-meter 0.66s ease-out;
+  }
+  .board-menu[data-state='open'],
+  .show-controls,
+  .group-actions {
+    animation: enter-menu 0.16s ease-out;
+  }
+}
+@keyframes enter-menu {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes finish-meter {
+  50% {
+    filter: brightness(1.6);
+    box-shadow: 0 0 12px #42e7a9;
+  }
+}
