@@ -1,24 +1,24 @@
 <div align="center">
 
-<img src="src-tauri/icons/128x128@2x.png" width="96" alt="RosenZu icon" />
+<img src="../src-tauri/icons/128x128@2x.png" width="96" alt="RosenZu icon" />
 
 # RosenZu
 
 **An open-source desktop app for roadmaps you can hand over as a file.**
 
-[Русская версия](README.md) · [GPL-3.0-or-later](LICENSE)
+[Русская версия](../README.md) · [GPL-3.0-or-later](../LICENSE)
 
 </div>
 
 A local roadmap editor for Windows. Organize a project into stages, branch tasks into parallel work and track completion. No account is required.
 
-![Sky Post demo](examples/sky-post.png)
+![Sky Post demo](../examples/sky-post.png)
 
 **Windows x64** · **EN / RU** · [GitHub Releases](https://github.com/klondike0x/RosenZu/releases) · [Changelog](CHANGELOG.md)
 
 Install WebView2 Runtime before using RosenZu. Choose the MSI installer, NSIS installer or portable ZIP. The packages do not download the runtime.
 
-[Connect Codex](MCP.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[Documentation](README.md) · [Connect Codex](MCP.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 ## Getting started
 
@@ -86,8 +86,8 @@ cargo test --manifest-path src-tauri/Cargo.toml --release --lib
 
 ## License
 
-© 2026 klondike0x. RosenZu is free software distributed under the [GNU General Public License](LICENSE), version 3 or (at your option) any later version. It comes without warranty.
+© 2026 klondike0x. RosenZu is free software distributed under the [GNU General Public License](../LICENSE), version 3 or (at your option) any later version. It comes without warranty.
 
-[Third-party notices](THIRD_PARTY_NOTICES.md) cover the Caveat and Manrope fonts, application libraries and build tools.
+[Third-party notices](../THIRD_PARTY_NOTICES.md) cover the Caveat and Manrope fonts, application libraries and build tools.
 
 [Support RosenZu on Donatr.ee](https://donatr.ee/klondike0x)

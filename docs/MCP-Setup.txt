@@ -1,0 +1,15 @@
+RosenZu for Windows
+
+Extract both executable files to the same permanent folder. Run rosenzu.exe.
+English is the default. Choose Settings → Interface language to switch to Russian. Your choice is saved on this device.
+
+1. Go to Settings → AI agents → Connect via MCP.
+2. Copy the command for Codex, run it once in PowerShell, then restart Codex. For other clients, use stdio and specify the full path to rosenzu-mcp.exe without arguments. The client starts the server for you.
+3. Open a roadmap and return to AI agents. Leave the local port blank for automatic selection. This port is internal to RosenZu.
+4. Enable reading and accepting proposals. Keep the dialog open. Access ends when the dialog closes, a plan arrives, or 15 minutes pass.
+5. Ask your client to read the roadmap using read_map and submit a plan using propose_plan. For example, ask it to plan a game launch with parallel art and programming branches that join before testing.
+6. Review the proposal and select Apply plan or Reject. Ctrl+Z undoes an applied plan. Use File → Save to save the roadmap.
+
+The agent receives roadmap, stage, task and subtask titles, statuses and stage dependencies. Notes, links, images and other roadmaps are excluded. Local clients running under your account with access to the session file can use the active session. Cloud clients may send the shared data to their model. Revoking access cannot erase data already received.
+
+Update the client path if you move the folder. Run codex mcp remove rosenzu to remove the integration from Codex.

@@ -11,4 +11,4 @@ about: Reproducible editor or installer problem / Ошибка в редакто
 
 **Screenshots with private data removed / Скриншоты без личных данных**
 
-For sensitive issues see SECURITY.md. По вопросам безопасности см. SECURITY.md.
+For sensitive issues see [SECURITY.md](https://github.com/klondike0x/RosenZu/blob/main/docs/SECURITY.md). По вопросам безопасности см. [SECURITY.md](https://github.com/klondike0x/RosenZu/blob/main/docs/SECURITY.md).
