@@ -134,6 +134,7 @@ type Preferences = {
   updates: () => void;
   available?: string;
   agents: () => void;
+  agentStatus: string;
   palette: PaletteRef;
   profile: string;
   rename: (name: string) => void;
@@ -146,6 +147,7 @@ export function SettingsPanel({
   updates,
   available,
   agents,
+  agentStatus,
   palette,
   profile,
   rename,
@@ -245,7 +247,7 @@ export function SettingsPanel({
       </div>
       <button className="agent-entry" onClick={agents}>
         <Bot size={16} />
-        {tr('ИИ-агенты')} <small>MCP</small>
+        {tr('ИИ-агенты')} <small role="status">{agentStatus}</small>
         <ChevronRight size={14} />
       </button>
       <BoardPalette session={palette} />

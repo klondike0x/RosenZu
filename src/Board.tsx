@@ -1471,7 +1471,7 @@ function Workspace() {
     report,
     () => {
       // Hiding the workspace must not keep an unattended agent session open.
-      if (dialog === 'agents') openPanel('');
+      if (dialog === 'agents' || dialog === 'settings') openPanel('');
     },
   );
   useEffect(() => {
@@ -1788,9 +1788,23 @@ function Workspace() {
                 ))}
               </div>
             </>
-          ) : dialog === 'agents' ? (
+          ) : dialog === 'agents' || dialog === 'settings' ? (
             <AgentPanel
+              key={road.id}
               road={road}
+              settings={
+                dialog === 'settings'
+                  ? (agentStatus) => (
+                      <SettingsPanel
+                        updates={() => openPanel('updates')}
+                        available={updates.release?.version}
+                        agents={() => openPanel('agents')}
+                        agentStatus={agentStatus}
+                        {...{ profile, rename, mini, setMini, timeline, setTimeline, palette }}
+                      />
+                    )
+                  : undefined
+              }
               back={() => openPanel('settings')}
               apply={(next) => {
                 change(next);
@@ -1801,14 +1815,7 @@ function Workspace() {
                 );
               }}
             />
-          ) : (
-            <SettingsPanel
-              updates={() => openPanel('updates')}
-              available={updates.release?.version}
-              agents={() => openPanel('agents')}
-              {...{ profile, rename, mini, setMini, timeline, setTimeline, palette }}
-            />
-          )}
+          ) : null}
         </DialogContent>
       </Dialog>
       {error && (

@@ -1,7 +1,7 @@
 import { beforeEach } from 'vitest';
 import { setLanguage } from '@/i18n';
 beforeEach(() => setLanguage('ru'));
-import { it, expect } from 'vitest';
+import { it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { Board } from '@/Board';
 import { AppProviders } from '@/app/providers';
@@ -297,4 +297,50 @@ it('confirms map deletion, keeps other maps and restores the last map with undo'
   await waitFor(() => expect(screen.getByText('С чего начнём?')).toBeTruthy());
   fireEvent.click(screen.getByTitle('Отменить'));
   expect(screen.getByText('Новая подзадача')).toBeTruthy();
+});
+
+it('keeps the same MCP session across settings navigation and closes it with the dialog', async () => {
+  render(
+    <AppProviders>
+      <Board />
+    </AppProviders>,
+  );
+  vi.stubGlobal('isTauri', true);
+
+  const call = vi.fn<(name: string, args: unknown) => Promise<unknown>>(async (name) => {
+    if (name === 'mcp_path') return 'rosenzu-mcp.exe';
+    if (name === 'mcp_open') return 49746;
+    return null;
+  });
+  vi.stubGlobal('__TAURI_INTERNALS__', {
+    invoke: (name: string, args: unknown) => call(name, args),
+  });
+  try {
+    fireEvent.click(screen.getByTitle('Настройки'));
+    fireEvent.click(screen.getByText('ИИ-агенты'));
+    const read = screen.getByLabelText('Разрешить ИИ читать эту карту');
+    await waitFor(() => expect(read).toBeEnabled());
+    fireEvent.click(read);
+    const plans = screen.getByLabelText('Принимать планы на проверку');
+    await waitFor(() => expect(plans).toBeEnabled());
+    fireEvent.click(plans);
+    await waitFor(() => expect(plans).toBeChecked());
+    fireEvent.click(screen.getByText('К настройкам'));
+    expect(screen.getByText('Доступ открыт')).toBeVisible();
+    const session = call.mock.calls.find(([name]) => name === 'mcp_open')![1] as { token: string };
+    await waitFor(() => expect(call).toHaveBeenCalledWith('mcp_poll', { token: session.token }), {
+      timeout: 2500,
+    });
+    fireEvent.click(screen.getByText('ИИ-агенты'));
+    expect(screen.getByLabelText('Разрешить ИИ читать эту карту')).toBeChecked();
+    expect(screen.getByLabelText('Принимать планы на проверку')).toBeChecked();
+    expect(screen.getByLabelText('Локальный порт')).toHaveValue(49746);
+    expect(call.mock.calls.filter(([name]) => name === 'mcp_open')).toHaveLength(1);
+    expect(call.mock.calls.some(([name]) => name === 'mcp_close')).toBe(false);
+    fireEvent.click(screen.getByText('К настройкам'));
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
+    await waitFor(() => expect(call).toHaveBeenCalledWith('mcp_close', { token: session.token }));
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

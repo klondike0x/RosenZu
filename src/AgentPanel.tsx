@@ -11,10 +11,12 @@ export function AgentPanel({
   road,
   back,
   apply,
+  settings,
 }: {
   road: Road;
   back: () => void;
   apply: (road: Road) => void;
+  settings?: (status: string) => React.ReactNode;
 }) {
   const [path, setPath] = useState('');
   const [port, setPort] = useState(0);
@@ -27,12 +29,15 @@ export function AgentPanel({
   const connection = useRef({ token: '', revision: '' });
   const { token, revision } = connection.current;
   const alive = useRef(false);
+  const visible = !settings;
   useEffect(() => {
-    alive.current = true;
-    if (isTauri())
+    if (visible && !path && isTauri())
       invoke<string>('mcp_path')
         .then(setPath)
         .catch((e) => warn(tr(String(e))));
+  }, [visible, path]);
+  useEffect(() => {
+    alive.current = true;
     return () => {
       alive.current = false;
       if (isTauri() && connection.current.token)
@@ -41,6 +46,7 @@ export function AgentPanel({
   }, []);
   const stop = useCallback(async () => {
     await invoke('mcp_close', { token });
+    connection.current = { token: '', revision: '' };
     setPort(0);
     allow(false);
   }, [token]);
@@ -106,6 +112,9 @@ export function AgentPanel({
       clearInterval(timer);
     };
   }, [busy, port, token, revision, road, stop]);
+  // Keep the session and polling alive while displaying the parent settings page.
+  if (settings)
+    return settings(preview ? tr('План на проверку') : port ? tr('Доступ открыт') : 'MCP');
   const command = "codex mcp add rosenzu -- '" + path.replaceAll("'", "''") + "'";
   const oldTasks = new Set(road.stages.flatMap((s) => s.tasks.map((t) => t.id)));
   return (
@@ -165,7 +174,14 @@ export function AgentPanel({
             })}
           </ol>
           <footer>
-            <button onClick={back}>{tr('Отклонить')}</button>
+            <button
+              onClick={() => {
+                show(undefined);
+                back();
+              }}
+            >
+              {tr('Отклонить')}
+            </button>
             <button className="accept" onClick={() => apply(preview)}>
               {tr('Применить план')}
             </button>
@@ -207,7 +223,7 @@ export function AgentPanel({
           </div>
           <p>
             {tr(
-              'Доступ действует до закрытия этого окна, максимум 15 минут. Агент получает названия, статусы и связи. Облачный клиент может отправить их своей модели.',
+              'Возврат к настройкам сохраняет доступ. Сеанс завершится при закрытии настроек, получении плана или через 15 минут. Агент получает названия, статусы и связи. Облачный клиент может отправить их своей модели.',
             )}
           </p>
           {path ? (
