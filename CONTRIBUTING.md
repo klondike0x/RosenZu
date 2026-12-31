@@ -21,3 +21,5 @@ Run `npm run tauri dev` for the desktop editor. The React entry point is `src/ma
 - Include screenshots for visual changes. Remove personal data and paths before sharing.
 
 By contributing you agree to distribute your changes under GPL-3.0-or-later.
+
+When adding or updating dependencies, update [third-party notices](THIRD_PARTY_NOTICES.md) in the same change. Check each published package for license files, attribution and bundled notices. Keep the original copyright lines when sharing a license text across packages. Run `npm test` to check the inventory against both lockfiles.

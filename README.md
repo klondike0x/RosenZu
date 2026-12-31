@@ -88,6 +88,6 @@ cargo test --manifest-path src-tauri/Cargo.toml --release --lib
 
 © 2026 klondike0x. RosenZu распространяется по [GNU GPL версии 3](LICENSE) или любой более поздней версии по вашему выбору. Программа предоставляется без гарантий.
 
-Шрифты [Caveat](LICENSE-Caveat.txt) и [Manrope](LICENSE-Manrope.txt) распространяются по собственным лицензиям.
+[Сторонние компоненты и их лицензии](THIRD_PARTY_NOTICES.md) включают шрифты Caveat и Manrope, библиотеки приложения и инструменты сборки.
 
 [Поддержать разработку RosenZu на Donatr.ee](https://donatr.ee/klondike0x)

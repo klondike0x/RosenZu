@@ -88,6 +88,6 @@ cargo test --manifest-path src-tauri/Cargo.toml --release --lib
 
 © 2026 klondike0x. RosenZu is free software distributed under the [GNU General Public License](LICENSE), version 3 or (at your option) any later version. It comes without warranty.
 
-The [Caveat](LICENSE-Caveat.txt) and [Manrope](LICENSE-Manrope.txt) fonts have their own licenses.
+[Third-party notices](THIRD_PARTY_NOTICES.md) cover the Caveat and Manrope fonts, application libraries and build tools.
 
 [Support RosenZu on Donatr.ee](https://donatr.ee/klondike0x)

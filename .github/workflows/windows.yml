@@ -61,8 +61,8 @@ jobs:
           $process = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart /L*v `"$log`"" -WindowStyle Hidden -PassThru -Wait
           if ($process.ExitCode -notin 0,3010) { throw "Install failed ($($process.ExitCode))" }
           $dir = Join-Path $env:ProgramFiles 'RosenZu'
-          foreach ($binary in 'rosenzu.exe', 'rosenzu-mcp.exe') {
-            if (!(Test-Path -LiteralPath (Join-Path $dir $binary) -PathType Leaf)) { throw "Missing $binary" }
+          foreach ($file in 'rosenzu.exe', 'rosenzu-mcp.exe', 'LICENSE', 'THIRD_PARTY_NOTICES.md') {
+            if (!(Test-Path -LiteralPath (Join-Path $dir $file) -PathType Leaf)) { throw "Missing $file" }
           }
           $installed = Get-FileHash -LiteralPath (Join-Path $dir 'rosenzu-mcp.exe')
           if ($installed.Hash -ne (Get-FileHash src-tauri/target/release/rosenzu-mcp.exe).Hash) { throw 'MCP binary mismatch' }
