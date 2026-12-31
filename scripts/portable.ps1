@@ -4,7 +4,7 @@ $files = @(
     (Join-Path $Release 'rosenzu.exe'),
     (Join-Path $Release 'rosenzu-mcp.exe'),
     'CONTRIBUTING.md', 'README.md', 'README.en.md', 'CHANGELOG.md', 'MCP.md', 'SECURITY.md', 'UPDATES.md', 'RELEASE.md',
-    'LICENSE', 'LICENSE-MIT', 'LICENSE-Caveat.txt', 'LICENSE-Manrope.txt'
+    'LICENSE', 'LICENSE-Caveat.txt', 'LICENSE-Manrope.txt'
 )
 Compress-Archive -LiteralPath $files -DestinationPath $Destination
 Add-Type -AssemblyName System.IO.Compression.FileSystem
